@@ -1,0 +1,56 @@
+@import "tailwindcss";
+
+/*
+  Identidad PROVISORIA. Cuando llegue el kit de marca de Lucía, se cambian
+  solo estos valores: colores, tipografías y radios. Ningún componente usa
+  colores sueltos.
+*/
+@theme {
+  --color-ink: #0f2230;        /* texto y fondos oscuros */
+  --color-steel: #4f6472;      /* texto secundario */
+  --color-line: #d5dee4;       /* bordes */
+  --color-frost: #eef3f6;      /* fondos claros */
+  --color-paper: #ffffff;
+  --color-brand: #0d6f8f;      /* color principal (azul glicol) */
+  --color-brand-dark: #0a5670;
+  --color-brand-soft: #dbeef4;
+  --color-whatsapp: #1f9d55;
+
+  --font-display: "Archivo", "Arial Narrow", system-ui, sans-serif;
+  --font-sans: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+
+  --radius-card: 6px;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply bg-paper text-ink font-sans antialiased; }
+  h1, h2, h3 { font-family: var(--font-display); font-stretch: 78%; text-wrap: balance; }
+  :focus-visible { outline: 2px solid var(--color-brand); outline-offset: 2px; }
+  [id] { scroll-margin-top: 88px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+@utility container-page {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: 20px;
+}
+
+@utility eyebrow {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-brand);
+}
+
+/* espacio para foto pendiente: trama diagonal sutil */
+@utility photo-slot {
+  background-color: var(--color-frost);
+  background-image: repeating-linear-gradient(135deg, transparent 0 14px, color-mix(in oklab, var(--color-line) 55%, transparent) 14px 15px);
+}
