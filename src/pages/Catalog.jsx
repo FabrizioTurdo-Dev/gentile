@@ -33,7 +33,7 @@ export function CatalogView({ category }) {
             {category && (<><ChevronRight size={14} aria-hidden="true" /><span>{category.name}</span></>)}
           </nav>
           {category && <p className="eyebrow">{category.origin}</p>}
-          <h1 className="text-5xl font-extrabold leading-none sm:text-6xl">{category ? category.name : "Catálogo de productos"}</h1>
+          <h1 className="text-5xl font-bold leading-none sm:text-6xl">{category ? category.name : "Catálogo de productos"}</h1>
           <p className="max-w-2xl text-lg text-steel">
             {category ? category.intro : "Conservadoras de glicol y de frío directo, exhibidoras de fabricación propia y la línea FAM."}
           </p>

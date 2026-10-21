@@ -1,23 +1,23 @@
 @import "tailwindcss";
 
 /*
-  Identidad PROVISORIA. Cuando llegue el kit de marca de Lucía, se cambian
-  solo estos valores: colores, tipografías y radios. Ningún componente usa
-  colores sueltos.
+  Identidad de marca (kit de Lucía, 21/10/2026). Ningún componente usa
+  colores sueltos: todo sale de estos tokens.
 */
 @theme {
-  --color-ink: #0f2230;        /* texto y fondos oscuros */
-  --color-steel: #4f6472;      /* texto secundario */
-  --color-line: #d5dee4;       /* bordes */
-  --color-frost: #eef3f6;      /* fondos claros */
-  --color-paper: #ffffff;
-  --color-brand: #0d6f8f;      /* color principal (azul glicol) */
-  --color-brand-dark: #0a5670;
-  --color-brand-soft: #dbeef4;
+  --color-ink: #171310;        /* deep black: texto y fondos oscuros */
+  --color-steel: #5a3825;      /* brown: texto secundario */
+  --color-line: #e4d9ca;       /* borde: tinte de soft brown sobre soft white */
+  --color-frost: #f5f1ea;      /* soft white: fondos claros */
+  --color-paper: #ffffff;      /* white */
+  --color-brand: #8a5a3b;      /* soft brown: links y acentos sobre claro */
+  --color-brand-dark: #2b1b14; /* dark brown */
+  --color-brand-soft: #efe4d2; /* tinte de soft gold para fondos */
+  --color-gold: #c89a5b;       /* soft gold: acentos sobre oscuro */
   --color-whatsapp: #1f9d55;
 
-  --font-display: "Archivo", "Arial Narrow", system-ui, sans-serif;
-  --font-sans: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  --font-display: "Bodoni Moda", "Didot", Georgia, serif;
+  --font-sans: "Montserrat", "Segoe UI", system-ui, sans-serif;
 
   --radius-card: 6px;
 }
@@ -25,7 +25,7 @@
 @layer base {
   html { scroll-behavior: smooth; }
   body { @apply bg-paper text-ink font-sans antialiased; }
-  h1, h2, h3 { font-family: var(--font-display); font-stretch: 78%; text-wrap: balance; }
+  h1, h2, h3 { font-family: var(--font-display); font-weight: 600; letter-spacing: -0.01em; text-wrap: balance; }
   :focus-visible { outline: 2px solid var(--color-brand); outline-offset: 2px; }
   [id] { scroll-margin-top: 88px; }
 }

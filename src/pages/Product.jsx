@@ -30,14 +30,20 @@ export default function Product() {
       </div>
 
       <section className="container-page grid gap-10 py-8 lg:grid-cols-[1.15fr_1fr]">
-        <div className="space-y-3">
-          <PhotoSlot label="Foto principal del producto" className="aspect-[4/3]" />
-          <div className="grid grid-cols-3 gap-3">
-            <PhotoSlot label="Lateral" className="aspect-square" />
-            <PhotoSlot label="Interior" className="aspect-square" />
-            <PhotoSlot label="En uso" className="aspect-square" />
+        {product.image ? (
+          <div className="flex aspect-[4/3] items-center justify-center overflow-hidden rounded-card border border-line bg-frost p-10">
+            <img src={product.image} alt={product.name} className="h-full w-full object-contain" />
           </div>
-        </div>
+        ) : (
+          <div className="space-y-3">
+            <PhotoSlot label="Foto principal del producto" className="aspect-[4/3]" />
+            <div className="grid grid-cols-3 gap-3">
+              <PhotoSlot label="Lateral" className="aspect-square" />
+              <PhotoSlot label="Interior" className="aspect-square" />
+              <PhotoSlot label="En uso" className="aspect-square" />
+            </div>
+          </div>
+        )}
 
         <div className="space-y-6">
           {product.ejemplo && (
@@ -48,7 +54,7 @@ export default function Product() {
           )}
           <div className="space-y-2">
             <p className="eyebrow">{category.origin} · {product.line}</p>
-            <h1 className="text-4xl font-extrabold leading-tight sm:text-5xl">{product.name}</h1>
+            <h1 className="text-4xl font-bold leading-tight sm:text-5xl">{product.name}</h1>
             <p className="text-lg text-steel">{product.short}</p>
           </div>
 
@@ -76,11 +82,40 @@ export default function Product() {
         </div>
       </section>
 
+      {product.models && (
+        <section className="container-page space-y-6 pb-14">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <h2 className="text-4xl font-bold">Modelos y medidas</h2>
+            <span className="text-sm text-steel">Medidas exteriores</span>
+          </div>
+          <div className="overflow-x-auto rounded-card border border-line">
+            <table className="w-full min-w-[520px] text-sm">
+              <thead className="bg-frost text-left">
+                <tr>
+                  {product.models.columns.map(([key, label, unit]) => (
+                    <th key={key} scope="col" className="px-5 py-3 font-semibold">{label}{unit ? ` (${unit})` : ""}</th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {product.models.rows.map((row) => (
+                  <tr key={row.modelo} className="border-t border-line">
+                    {product.models.columns.map(([key], i) => (
+                      <td key={key} className={`px-5 py-3 tabular-nums ${i === 0 ? "font-semibold" : ""}`}>{row[key] ?? "—"}</td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      )}
+
       {groups.length > 0 && (
         <section className="border-t border-line bg-frost py-14">
           <div className="container-page space-y-8">
             <div className="flex flex-wrap items-end justify-between gap-4">
-              <h2 className="text-4xl font-extrabold">Ficha técnica</h2>
+              <h2 className="text-4xl font-bold">Ficha técnica</h2>
               <span className="flex items-center gap-2 text-sm text-steel"><FileText size={16} aria-hidden="true" />Ficha PDF disponible a pedido</span>
             </div>
             <div className="grid gap-5 md:grid-cols-2">
@@ -106,7 +141,7 @@ export default function Product() {
 
       {related.length > 0 && (
         <section className="container-page space-y-6 py-16">
-          <h2 className="text-3xl font-extrabold">Otros modelos de {category.name.toLowerCase()}</h2>
+          <h2 className="text-3xl font-bold">Otros modelos de {category.name.toLowerCase()}</h2>
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {related.map((p) => <ProductCard key={p.slug} product={p} />)}
           </div>

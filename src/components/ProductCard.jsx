@@ -4,13 +4,20 @@ import PhotoSlot from "./PhotoSlot.jsx";
 
 export default function ProductCard({ product }) {
   const s = product.specs || {};
-  const facts = [s.potes && `${s.potes} potes`, s.frentes, s.ancho && `${s.ancho} cm de ancho`].filter(Boolean);
+  const models = product.models?.rows.length;
+  const facts = [s.potes && `${s.potes} potes`, s.frentes, s.ancho && `${s.ancho} cm de ancho`, models && `${models} ${models === 1 ? "modelo" : "modelos"}`].filter(Boolean);
   return (
     <Link
       to={`/productos/${product.category}/${product.slug}`}
-      className="group flex flex-col overflow-hidden rounded-card border border-line bg-paper transition hover:border-brand hover:shadow-[0_8px_24px_-12px_rgb(15_34_48/0.25)]"
+      className="group flex flex-col overflow-hidden rounded-card border border-line bg-paper transition hover:border-brand hover:shadow-[0_8px_24px_-12px_rgb(23_19_16/0.25)]"
     >
-      <PhotoSlot label="Foto del producto" className="aspect-[4/3] rounded-none border-0 border-b" />
+      {product.image ? (
+        <div className="flex aspect-[4/3] items-center justify-center overflow-hidden border-b border-line bg-frost p-6">
+          <img src={product.image} alt={product.name} loading="lazy" className="h-full w-full object-contain" />
+        </div>
+      ) : (
+        <PhotoSlot label="Foto del producto" className="aspect-[4/3] rounded-none border-0 border-b" />
+      )}
       <div className="flex flex-1 flex-col gap-2 p-5">
         <div className="flex items-center justify-between gap-2 text-xs font-semibold uppercase tracking-wider text-steel">
           <span>{product.line}</span>

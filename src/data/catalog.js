@@ -1,3 +1,12 @@
+import exhibidoraVerticalBaja from "../assets/fam/exhibidora-vertical-baja.webp";
+import exhibidoraVerticalMedia from "../assets/fam/exhibidora-vertical-media.webp";
+import freezerComercial from "../assets/fam/freezer-comercial.webp";
+import freezerFamiliar from "../assets/fam/freezer-familiar.webp";
+import islaDeFrio from "../assets/fam/isla-de-frio.webp";
+import pozosDeFrio from "../assets/fam/pozos-de-frio.webp";
+import conservadoraCongelados from "../assets/fam/conservadora-congelados.webp";
+import exhibidorPlanoInclinado from "../assets/fam/exhibidor-plano-inclinado.webp";
+
 // Catálogo del MVP. Los modelos son DE EJEMPLO (ejemplo: true) hasta que llegue
 // Fichas_Tecnicas_Glicol.xlsx completa. Los campos siguen las columnas de esa
 // planilla para que la carga real sea directa.
@@ -29,7 +38,7 @@ export const categories = [
     slug: "linea-fam",
     name: "Línea FAM",
     origin: "Distribuidores oficiales FAM",
-    short: "Freezers comerciales, pozos de frío y conservadoras de FAM, con nuestro asesoramiento.",
+    short: "Exhibidoras verticales, freezers, islas y pozos de frío y conservadoras de FAM, con nuestro asesoramiento.",
     intro: "Somos distribuidores oficiales de FAM. Te asesoramos para elegir el equipo que complementa tu línea de conservadoras.",
   },
   {
@@ -47,6 +56,25 @@ const glicolBase = {
   customizable: "Cantidad de potes, medidas especiales y ploteo con la marca de la heladería",
   warranty: "12 meses",
   delivery: "15 días",
+};
+
+const famImg = {
+  exhibidoraVerticalBaja, exhibidoraVerticalMedia, freezerComercial, freezerFamiliar,
+  islaDeFrio, pozosDeFrio, conservadoraCongelados, exhibidorPlanoInclinado,
+};
+
+// Construcción común a toda la línea FAM, según la primera página de su catálogo.
+const famBase = {
+  benefits: ["Distribuidores oficiales FAM", "Aislación de poliuretano expandido de 40 kg/m³", "Evaporador con caño de cobre", "Tanque interior galvanizado"],
+  warranty: "Garantía oficial FAM", delivery: "Consultar",
+  specs: {
+    exterior: "Chapa de acero prepintada blanca o acero inoxidable",
+    interior: "Tanque galvanizado",
+    aislacion: "Poliuretano expandido, 40 kg/m³",
+    evaporador: "Caño de cobre",
+    tapas: "Plástico inyectado con poliuretano o cristal",
+    condensadora: "Estática o dinámica",
+  },
 };
 
 export const products = [
@@ -102,21 +130,127 @@ export const products = [
     customizable: "Medidas y ploteo con la marca de la heladería", warranty: "12 meses", delivery: "15 días",
     specs: { potes: 12, frentes: "1 frente", alto: 125, ancho: 160, profundidad: 90, tension: "220 V monofásica", gas: "R404A", control: "Digital", exterior: "Acero inoxidable" },
   },
+  // Línea FAM: datos del "Catalogo FAMe Gentile.pdf" (21/10/2026). Medidas exteriores en cm.
   {
-    slug: "fam-freezer-horizontal", category: "linea-fam", ejemplo: true,
-    name: "Freezer comercial horizontal FAM", line: "FAM",
-    short: "Para guardar stock de helado en el depósito o la trastienda.",
-    benefits: ["Marca FAM", "Distribuidores oficiales", "Asesoramiento para elegir la capacidad"],
-    warranty: "Garantía oficial FAM", delivery: "Consultar",
-    specs: { tension: "220 V monofásica" },
+    slug: "fam-exhibidora-vertical-baja", category: "linea-fam", image: famImg.exhibidoraVerticalBaja,
+    name: "Exhibidora vertical baja temperatura FAM", line: "Exhibidoras verticales",
+    short: "Puerta de vidrio para exhibir productos congelados, con condensación estática o dinámica.",
+    ...famBase,
+    models: {
+      columns: [["modelo", "Modelo"], ["frente", "Frente", "cm"], ["alto", "Alto", "cm"], ["profundidad", "Prof.", "cm"], ["capacidad", "Capacidad", "L"], ["condensacion", "Condensación"]],
+      rows: [
+        { modelo: "FAM420BT", frente: 64, alto: 185, profundidad: 60, capacidad: 333, condensacion: "Estática" },
+        { modelo: "FAM420BTDIN", frente: 64, alto: 185, profundidad: 60, capacidad: 333, condensacion: "Dinámica" },
+      ],
+    },
   },
   {
-    slug: "fam-pozo-de-frio", category: "linea-fam", ejemplo: true,
-    name: "Pozo de frío FAM", line: "FAM",
-    short: "Para exhibir y conservar potes en el salón.",
-    benefits: ["Marca FAM", "Distribuidores oficiales"],
-    warranty: "Garantía oficial FAM", delivery: "Consultar",
-    specs: { tension: "220 V monofásica" },
+    slug: "fam-exhibidora-vertical-media", category: "linea-fam", image: famImg.exhibidoraVerticalMedia,
+    name: "Exhibidora vertical media temperatura FAM", line: "Exhibidoras verticales",
+    short: "Una o dos puertas de vidrio para productos refrigerados, de 110 a 750 litros.",
+    ...famBase,
+    models: {
+      columns: [["modelo", "Modelo"], ["frente", "Frente", "cm"], ["alto", "Alto", "cm"], ["profundidad", "Prof.", "cm"], ["capacidad", "Capacidad", "L"]],
+      rows: [
+        { modelo: "FAM750MT", frente: 100, alto: 204, profundidad: 70, capacidad: 750 },
+        { modelo: "FAM520MT", frente: 71.5, alto: 198, profundidad: 61, capacidad: 490 },
+        { modelo: "FAM420MT", frente: 64, alto: 185, profundidad: 61, capacidad: 395 },
+        { modelo: "FAM320MT", frente: 56, alto: 175, profundidad: 61, capacidad: 318 },
+        { modelo: "FAM110MT", frente: 49, alto: 82.5, profundidad: 56, capacidad: 110 },
+      ],
+    },
+  },
+  {
+    slug: "fam-freezer-comercial", category: "linea-fam", image: famImg.freezerComercial,
+    name: "Freezer comercial FAM", line: "Freezers",
+    short: "Freezer horizontal para guardar el stock de helado en el depósito, de 410 a 1250 litros.",
+    ...famBase,
+    models: {
+      columns: [["modelo", "Modelo"], ["frente", "Frente", "cm"], ["alto", "Alto", "cm"], ["profundidad", "Prof.", "cm"], ["capacidad", "Volumen", "L"]],
+      rows: [
+        { modelo: "F_410DG", frente: 132, alto: 93, profundidad: 61, capacidad: 410 },
+        { modelo: "F_510DG", frente: 160, alto: 93, profundidad: 61, capacidad: 510 },
+        { modelo: "F_600DG", frente: 208, alto: 93, profundidad: 61, capacidad: 630 },
+        { modelo: "F_800DG", frente: 208, alto: 108, profundidad: 61, capacidad: 810 },
+        { modelo: "F_1200DG", frente: 207, alto: 107, profundidad: 90, capacidad: 1250 },
+      ],
+    },
+  },
+  {
+    slug: "fam-freezer-familiar", category: "linea-fam", image: famImg.freezerFamiliar,
+    name: "Freezer familiar FAM", line: "Freezers",
+    short: "Freezer horizontal compacto, de 145 a 406 litros.",
+    ...famBase,
+    models: {
+      columns: [["modelo", "Modelo"], ["frente", "Frente", "cm"], ["alto", "Alto", "cm"], ["profundidad", "Prof.", "cm"], ["capacidad", "Volumen", "L"]],
+      rows: [
+        { modelo: "F_150DG", frente: 61, alto: 93, profundidad: 61, capacidad: 145 },
+        { modelo: "F_240DG", frente: 85, alto: 93, profundidad: 61, capacidad: 233 },
+        { modelo: "F_310DG", frente: 108, alto: 93, profundidad: 61, capacidad: 314 },
+        { modelo: "F_410DG", frente: 132, alto: 93, profundidad: 68, capacidad: 406 },
+      ],
+    },
+  },
+  {
+    slug: "fam-isla-de-frio", category: "linea-fam", image: famImg.islaDeFrio,
+    name: "Isla de frío FAM", line: "Islas y pozos de frío",
+    short: "Tapas de cristal y luz LED interior para exhibir en el salón. 1000 litros.",
+    ...famBase,
+    benefits: ["Luz LED interior", ...famBase.benefits],
+    models: {
+      columns: [["modelo", "Modelo"], ["frente", "Frente", "cm"], ["alto", "Alto", "cm"], ["profundidad", "Prof.", "cm"], ["capacidad", "Capacidad", "L"]],
+      rows: [
+        { modelo: "FAM42TC", frente: 208, alto: 80, profundidad: 88, capacidad: 1000 },
+      ],
+    },
+  },
+  {
+    slug: "fam-pozos-de-frio", category: "linea-fam", image: famImg.pozosDeFrio,
+    name: "Pozo de frío FAM", line: "Islas y pozos de frío",
+    short: "Para conservar baldes de helado: 46 o 66 baldes.",
+    ...famBase,
+    models: {
+      columns: [["modelo", "Modelo"], ["frente", "Frente", "cm"], ["alto", "Alto", "cm"], ["profundidad", "Prof.", "cm"], ["capacidad", "Capacidad", "L"], ["baldes", "Baldes"]],
+      rows: [
+        { modelo: "FAM46TA", frente: 210, alto: 108, profundidad: 61, capacidad: 800, baldes: 46 },
+        { modelo: "FAM66TA", frente: 210, alto: 108, profundidad: 88, capacidad: 1200, baldes: 66 },
+      ],
+    },
+  },
+  {
+    slug: "fam-conservadora-congelados", category: "linea-fam", image: famImg.conservadoraCongelados,
+    name: "Conservadora para congelados FAM", line: "Conservadoras",
+    short: "De 6 a 30 baldes, con exterior blanco o de acero inoxidable.",
+    ...famBase,
+    customizable: "Personalización o ploteo de la unidad",
+    models: {
+      columns: [["modelo", "Modelo"], ["frente", "Frente", "cm"], ["alto", "Alto", "cm"], ["profundidad", "Prof.", "cm"], ["baldes", "Baldes"], ["exterior", "Exterior"]],
+      rows: [
+        { modelo: "FAM 6", frente: 61, alto: 87, profundidad: 61, baldes: 6, exterior: "Blanco" },
+        { modelo: "FAM10", frente: 85, alto: 87, profundidad: 61, baldes: 10, exterior: "Blanco" },
+        { modelo: "FAM14", frente: 108, alto: 87, profundidad: 61, baldes: 14, exterior: "Blanco" },
+        { modelo: "FAM18", frente: 132, alto: 87, profundidad: 61, baldes: 18, exterior: "Blanco" },
+        { modelo: "FAM22", frente: 159, alto: 87, profundidad: 61, baldes: 22, exterior: "Blanco" },
+        { modelo: "FAM22_I", frente: 159, alto: 87, profundidad: 61, baldes: 22, exterior: "Acero inox." },
+        { modelo: "FAM30", frente: 207, alto: 87, profundidad: 61, baldes: 30, exterior: "Blanco" },
+        { modelo: "FAM30_I", frente: 207, alto: 87, profundidad: 61, baldes: 30, exterior: "Acero inox." },
+      ],
+    },
+  },
+  {
+    slug: "fam-exhibidor-plano-inclinado", category: "linea-fam", image: famImg.exhibidorPlanoInclinado,
+    name: "Exhibidor de plano inclinado FAM", line: "Exhibidores",
+    short: "Tapas de vidrio curvo deslizantes para mostrar el producto, en tres frentes.",
+    ...famBase,
+    customizable: "Personalización o ploteo de la unidad",
+    models: {
+      columns: [["modelo", "Modelo"], ["frente", "Frente", "cm"], ["alto", "Alto", "cm"], ["profundidad", "Prof.", "cm"]],
+      rows: [
+        { modelo: "FAMI220", frente: 85, alto: 87, profundidad: 61 },
+        { modelo: "FAMI355", frente: 108, alto: 87, profundidad: 61 },
+        { modelo: "FAMI555", frente: 160, alto: 87, profundidad: 61 },
+      ],
+    },
   },
 ];
 
@@ -135,6 +269,7 @@ export const specGroups = [
   ] },
   { title: "Construcción", rows: [
     ["exterior", "Material exterior"], ["interior", "Material interior"], ["aislacion", "Aislación"],
+    ["evaporador", "Evaporador"], ["tapas", "Tapas"], ["condensadora", "Unidad condensadora"],
   ] },
 ];
 

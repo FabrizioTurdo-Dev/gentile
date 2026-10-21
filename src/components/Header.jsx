@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Menu, X } from "lucide-react";
 import WhatsAppButton from "./WhatsAppButton.jsx";
+import logo from "../assets/logo-gentile.png";
 
 const links = [
   { to: "/productos", label: "Productos" },
@@ -11,17 +12,16 @@ const links = [
   { to: "/#contacto", label: "Contacto" },
 ];
 
-// Logo provisorio en texto hasta recibir el vector.
+// Logo en PNG hasta recibir el vector. Sobre fondo oscuro va en blanco.
 export function Wordmark({ light = false }) {
   return (
-    <span className="flex flex-col leading-none">
-      <span className={`font-display text-2xl font-extrabold tracking-wide ${light ? "text-paper" : "text-ink"}`} style={{ fontStretch: "70%" }}>
-        GENTILE
-      </span>
-      <span className={`text-[0.68rem] font-semibold uppercase tracking-[0.16em] ${light ? "text-frost/70" : "text-steel"}`}>
-        Conservadoras de glicol
-      </span>
-    </span>
+    <img
+      src={logo}
+      alt="Gentile"
+      width="720"
+      height="240"
+      className={`h-12 w-auto ${light ? "brightness-0 invert" : ""}`}
+    />
   );
 }
 

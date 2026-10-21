@@ -10,8 +10,8 @@ import WhatsAppButton from "../components/WhatsAppButton.jsx";
 function SectionHead({ eyebrow, title, text, light = false }) {
   return (
     <div className="max-w-2xl space-y-3">
-      <p className={`eyebrow ${light ? "!text-brand-soft" : ""}`}>{eyebrow}</p>
-      <h2 className={`text-4xl font-extrabold leading-[1.05] sm:text-5xl ${light ? "text-paper" : ""}`}>{title}</h2>
+      <p className={`eyebrow ${light ? "!text-gold" : ""}`}>{eyebrow}</p>
+      <h2 className={`text-4xl font-bold leading-[1.05] sm:text-5xl ${light ? "text-paper" : ""}`}>{title}</h2>
       {text && <p className={`text-lg ${light ? "text-frost/80" : "text-steel"}`}>{text}</p>}
     </div>
   );
@@ -68,8 +68,8 @@ export default function Home() {
       <section className="bg-ink text-paper">
         <div className="container-page grid items-center gap-10 py-16 lg:grid-cols-[1.1fr_1fr] lg:py-24">
           <div className="space-y-6">
-            <p className="eyebrow !text-brand-soft">Fabricantes hace {site.years} años · Lomas del Mirador</p>
-            <h1 className="text-5xl font-extrabold leading-[0.98] sm:text-6xl lg:text-7xl">
+            <p className="eyebrow !text-gold">Fabricantes hace {site.years} años · Lomas del Mirador</p>
+            <h1 className="text-5xl font-bold leading-[1.02] lg:text-6xl">
               Tu helado, igual de cremoso en la primera bocha y en la última.
             </h1>
             <p className="max-w-xl text-lg text-frost/80">
@@ -92,7 +92,7 @@ export default function Home() {
           <p className="shrink-0 text-sm font-bold uppercase tracking-widest text-steel">Confían en nosotros</p>
           <ul className="flex flex-wrap gap-x-7 gap-y-2">
             {clients.map((c) => (
-              <li key={c} className="font-display text-xl font-bold text-ink/70" style={{ fontStretch: "75%" }}>{c}</li>
+              <li key={c} className="font-display text-xl font-bold text-ink/70">{c}</li>
             ))}
           </ul>
         </div>
@@ -101,8 +101,8 @@ export default function Home() {
       {/* Números */}
       <section className="container-page grid grid-cols-2 gap-x-6 gap-y-10 py-16 lg:grid-cols-4">
         {stats.map((s) => (
-          <div key={s.unit} className="space-y-1 border-l-2 border-brand pl-4">
-            <p className="font-display text-5xl font-extrabold leading-none" style={{ fontStretch: "75%" }}>
+          <div key={s.unit} className="space-y-1 border-l-2 border-gold pl-4">
+            <p className="font-display text-5xl font-bold leading-none">
               {s.value} <span className="block text-2xl text-brand">{s.unit}</span>
             </p>
             <p className="text-sm text-steel">{s.label}</p>
@@ -146,8 +146,8 @@ export default function Home() {
               className={`group flex flex-col justify-between gap-6 rounded-card border p-6 transition ${c.featured ? "border-ink bg-ink text-paper md:col-span-2 lg:col-span-1 lg:row-span-2" : "border-line hover:border-brand"}`}
             >
               <div className="space-y-2">
-                <p className={`text-xs font-bold uppercase tracking-widest ${c.featured ? "text-brand-soft" : "text-brand"}`}>{c.origin}</p>
-                <h3 className="text-3xl font-extrabold leading-tight">{c.name}</h3>
+                <p className={`text-xs font-bold uppercase tracking-widest ${c.featured ? "text-gold" : "text-brand"}`}>{c.origin}</p>
+                <h3 className="text-3xl font-bold leading-tight">{c.name}</h3>
                 <p className={c.featured ? "text-frost/80" : "text-steel"}>{c.short}</p>
               </div>
               {c.featured && <PhotoSlot label="Foto de la línea" className="aspect-[4/3] border-paper/15" />}
@@ -158,7 +158,7 @@ export default function Home() {
           ))}
         </div>
         <div className="space-y-5 pt-6">
-          <h3 className="text-2xl font-extrabold">Los más pedidos</h3>
+          <h3 className="text-2xl font-bold">Los más pedidos</h3>
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {featured.map((p) => <ProductCard key={p.slug} product={p} />)}
           </div>
@@ -174,7 +174,7 @@ export default function Home() {
               <article key={p.client} className="overflow-hidden rounded-card border border-paper/15">
                 <PhotoSlot label={`Foto: ${p.client}`} className="aspect-[4/3] rounded-none border-0" />
                 <div className="space-y-1 p-5">
-                  <h3 className="text-2xl font-extrabold">{p.client}</h3>
+                  <h3 className="text-2xl font-bold">{p.client}</h3>
                   <p className="text-sm text-frost/70">{p.place} · {p.year}</p>
                   <p className="text-frost/90">{p.equipment}</p>
                 </div>
@@ -194,9 +194,9 @@ export default function Home() {
             <p>Hoy, en la tercera generación, seguimos fabricando en nuestra planta de Lomas del Mirador: cortamos, plegamos e inyectamos la chapa, y armamos e instalamos los equipos de frío.</p>
           </div>
           <dl className="grid grid-cols-3 gap-4 border-t border-line pt-6">
-            <div><dt className="text-sm text-steel">Planta</dt><dd className="text-2xl font-extrabold">350 m²</dd></div>
-            <div><dt className="text-sm text-steel">Equipo</dt><dd className="text-2xl font-extrabold">13 personas</dd></div>
-            <div><dt className="text-sm text-steel">Generaciones</dt><dd className="text-2xl font-extrabold">3</dd></div>
+            <div><dt className="text-sm text-steel">Planta</dt><dd className="text-2xl font-bold">350 m²</dd></div>
+            <div><dt className="text-sm text-steel">Equipo</dt><dd className="text-2xl font-bold">13 personas</dd></div>
+            <div><dt className="text-sm text-steel">Generaciones</dt><dd className="text-2xl font-bold">3</dd></div>
           </dl>
         </div>
         <div className="space-y-5">
@@ -204,7 +204,7 @@ export default function Home() {
           <div className="flex gap-4 rounded-card border border-brand bg-brand-soft p-6">
             <Factory className="mt-1 shrink-0 text-brand-dark" aria-hidden="true" />
             <div className="space-y-2">
-              <h3 className="text-2xl font-extrabold">¿Estás armando una fábrica de helado?</h3>
+              <h3 className="text-2xl font-bold">¿Estás armando una fábrica de helado?</h3>
               <p className="text-ink/80">Además de los equipos, te asesoramos para armar la fábrica completa: qué máquinas necesitás, cómo distribuirlas y cómo conservar la producción.</p>
               <WhatsAppButton message="Hola, quiero asesoramiento para armar una fábrica de helado." className="mt-2">Pedir asesoramiento</WhatsAppButton>
             </div>
