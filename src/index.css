@@ -49,6 +49,12 @@
   color: var(--color-brand);
 }
 
+/* filas que se deslizan de costado (filtros en celular): sin barra visible */
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar { display: none; }
+}
+
 /* espacio para foto pendiente: trama diagonal sutil */
 @utility photo-slot {
   background-color: var(--color-frost);

@@ -6,10 +6,29 @@ import islaDeFrio from "../assets/fam/isla-de-frio.webp";
 import pozosDeFrio from "../assets/fam/pozos-de-frio.webp";
 import conservadoraCongelados from "../assets/fam/conservadora-congelados.webp";
 import exhibidorPlanoInclinado from "../assets/fam/exhibidor-plano-inclinado.webp";
+// Fotos de la carpeta Contenido (llegaron entre el 04 y el 25/11/2026).
+import glicolEstudio from "../assets/gentile/glicol-doble-fila-estudio.webp";
+import glicolMirage from "../assets/gentile/glicol-doble-fila-mirage.webp";
+import glicolCafe from "../assets/gentile/glicol-12-cafe.webp";
+import glicolFabricacion from "../assets/gentile/glicol-fabricacion.webp";
+import glicolEmpotrada from "../assets/gentile/glicol-empotrada.webp";
+// Única foto de una conservadora en línea (en blanco y negro, de una pieza de Instagram).
+import glicolEnLinea from "../assets/gentile/glicol-en-linea.webp";
+import exhibidora from "../assets/gentile/exhibidora.webp";
+import exhibidoraLogo from "../assets/gentile/exhibidora-logo.webp";
+import exhibidoraChungo from "../assets/gentile/exhibidora-chungo.webp";
+import abatidor from "../assets/gentile/abatidor.webp";
+import abatidorBandejas from "../assets/gentile/abatidor-bandejas.webp";
+import abatidorVentiladores from "../assets/gentile/abatidor-ventiladores.webp";
+import freezerVertical from "../assets/gentile/freezer-vertical.webp";
+import freezerVerticalDetalle from "../assets/gentile/freezer-vertical-detalle.webp";
 
-// Catálogo del MVP. Los modelos son DE EJEMPLO (ejemplo: true) hasta que llegue
-// Fichas_Tecnicas_Glicol.xlsx completa. Los campos siguen las columnas de esa
-// planilla para que la carga real sea directa.
+// Catálogo del MVP.
+// - Las medidas de las conservadoras salen de la tabla que mandó Lucas
+//   (Contenido/b5d247f1-6988-4df5-ab73-b50d4a24fe91.jpg). Faltan los demás datos técnicos.
+// - Frío directo y exhibidora siguen DE EJEMPLO (ejemplo: true) hasta que Lucas los confirme.
+// - imageFit: "cover" marca fotos tomadas en el lugar. Sin ese campo, la foto es de
+//   estudio y se muestra entera, con margen.
 
 export const categories = [
   {
@@ -17,7 +36,8 @@ export const categories = [
     name: "Conservadoras de glicol",
     origin: "Fabricación propia",
     featured: true,
-    short: "Baño de glicol alrededor de cada pote: temperatura estable, sin golpes térmicos y con autonomía ante cortes de luz.",
+    image: glicolEstudio,
+    short: "Nuestro producto principal. De 6 a 16 potes, en doble fila o en línea, y a medida.",
     intro: "Nuestro producto principal. Cada pote queda sumergido en un baño de glicol, un anticongelante que acumula frío y lo entrega de forma pareja. El helado se mantiene a la misma temperatura durante toda la jornada, aunque abras la tapa cien veces o se corte la luz.",
   },
   {
@@ -31,13 +51,15 @@ export const categories = [
     slug: "exhibidoras",
     name: "Exhibidoras",
     origin: "Fabricación propia",
-    short: "Para mostrar el helado en el mostrador con buena visibilidad y frío controlado.",
+    image: exhibidora, imageFit: "cover",
+    short: "Vidrio recto y luz LED para que el cliente vea los sabores antes de pedir.",
     intro: "Exhibidoras fabricadas en nuestra planta, pensadas para el mostrador de la heladería.",
   },
   {
     slug: "linea-fam",
     name: "Línea FAM",
     origin: "Distribuidores oficiales FAM",
+    image: islaDeFrio,
     short: "Exhibidoras verticales, freezers, islas y pozos de frío y conservadoras de FAM, con nuestro asesoramiento.",
     intro: "Somos distribuidores oficiales de FAM. Te asesoramos para elegir el equipo que complementa tu línea de conservadoras.",
   },
@@ -46,6 +68,7 @@ export const categories = [
     name: "Abatidores y freezers verticales",
     origin: "Próximamente",
     comingSoon: true,
+    image: abatidor, imageFit: "cover",
     short: "Nuevos equipos en camino. Consultanos y te avisamos cuando lleguen.",
     intro: "Estamos sumando abatidores, freezers verticales y nuevas exhibidoras. Escribinos y te avisamos apenas estén disponibles.",
   },
@@ -77,58 +100,92 @@ const famBase = {
   },
 };
 
+// Medidas exteriores en cm, de la tabla de Lucas (allí están en mm).
+const medidasColumns = [["potes", "Potes"], ["largo", "Largo", "cm"], ["ancho", "Ancho", "cm"], ["alto", "Alto", "cm"]];
+const dobleFila = {
+  columns: medidasColumns,
+  rows: [
+    { potes: 6, largo: 106.1, ancho: 72.5, alto: 86 },
+    { potes: 8, largo: 133.1, ancho: 72.5, alto: 86 },
+    { potes: 10, largo: 160.1, ancho: 72.5, alto: 86 },
+    { potes: 12, largo: 187.1, ancho: 72.5, alto: 86 },
+    { potes: 14, largo: 214.1, ancho: 72.5, alto: 86 },
+    { potes: 16, largo: 241.1, ancho: 72.5, alto: 86 },
+  ],
+};
+const enLinea = {
+  columns: medidasColumns,
+  rows: [
+    { potes: 6, largo: 187.1, ancho: 45, alto: 86 },
+    { potes: 8, largo: 241, ancho: 45, alto: 86 },
+  ],
+};
+
 export const products = [
   {
-    slug: "glicol-compacta-8", category: "conservadoras-glicol", ejemplo: true, featured: true,
-    name: "Conservadora de glicol compacta 8 potes", line: "Compacta",
-    short: "La medida justa para heladerías chicas o como línea de apoyo.",
+    slug: "glicol-doble-fila", category: "conservadoras-glicol", featured: true,
+    name: "Conservadora de glicol doble fila", line: "Doble fila",
+    short: "Los potes en dos filas: de 6 a 16 potes en un equipo de 72,5 cm de ancho.",
+    image: glicolEstudio,
+    gallery: [
+      { src: glicolMirage, alt: "Conservadora doble fila en una heladería", fit: "cover" },
+      { src: glicolEmpotrada, alt: "Conservadora doble fila empotrada en el mostrador de una heladería", fit: "cover" },
+      { src: glicolCafe, alt: "Conservadora de 12 potes en un café", fit: "cover" },
+      { src: glicolFabricacion, alt: "Tapas de conservadoras en fabricación", fit: "cover" },
+    ],
     ...glicolBase,
-    specs: { potes: 8, capacidadPote: 10, capacidadTotal: 80, frentes: "1 frente", tapa: "Rebatible", glicol: 70, autonomia: "Varias horas", alto: 95, ancho: 115, profundidad: 80, peso: 120, tension: "220 V monofásica", potencia: "1/3 HP", gas: "R404A", tempMin: -22, tempMax: -10, control: "Digital", exterior: "Acero inoxidable", interior: "Acero inoxidable", aislacion: "Poliuretano inyectado" },
+    models: dobleFila,
   },
   {
-    slug: "glicol-compacta-12", category: "conservadoras-glicol", ejemplo: true, featured: true,
-    name: "Conservadora de glicol compacta 12 potes", line: "Compacta",
-    short: "El modelo más pedido por las heladerías artesanales.",
+    slug: "glicol-en-linea", category: "conservadoras-glicol", featured: true,
+    name: "Conservadora de glicol en línea", line: "En línea",
+    short: "Los potes en una sola fila: 6 u 8 potes en un equipo de 45 cm de ancho.",
+    image: glicolEnLinea, imageFit: "cover",
     ...glicolBase,
-    specs: { potes: 12, capacidadPote: 10, capacidadTotal: 120, frentes: "1 frente", tapa: "Rebatible", glicol: 100, autonomia: "Varias horas", alto: 95, ancho: 160, profundidad: 80, peso: 150, tension: "220 V monofásica", potencia: "1/2 HP", gas: "R404A", tempMin: -22, tempMax: -10, control: "Digital", exterior: "Acero inoxidable", interior: "Acero inoxidable", aislacion: "Poliuretano inyectado" },
+    models: enLinea,
   },
   {
-    slug: "glicol-compacta-18", category: "conservadoras-glicol", ejemplo: true, featured: true,
-    name: "Conservadora de glicol compacta 18 potes", line: "Compacta",
-    short: "Para locales con mucha variedad de sabores.",
-    ...glicolBase,
-    specs: { potes: 18, capacidadPote: 10, capacidadTotal: 180, frentes: "1 frente", tapa: "Rebatible", glicol: 140, autonomia: "Varias horas", alto: 95, ancho: 230, profundidad: 80, peso: 210, tension: "220 V monofásica", potencia: "3/4 HP", gas: "R404A", tempMin: -22, tempMax: -10, control: "Digital", exterior: "Acero inoxidable", interior: "Acero inoxidable", aislacion: "Poliuretano inyectado" },
-  },
-  {
-    slug: "glicol-compacta-24-doble", category: "conservadoras-glicol", ejemplo: true,
-    name: "Conservadora de glicol 24 potes doble frente", line: "Doble frente",
-    short: "Atención de los dos lados del mostrador para cadenas y locales de alto movimiento.",
-    ...glicolBase,
-    specs: { potes: 24, capacidadPote: 10, capacidadTotal: 240, frentes: "2 frentes", tapa: "Rebatible", glicol: 190, autonomia: "Varias horas", alto: 95, ancho: 170, profundidad: 140, peso: 280, tension: "220 V monofásica", potencia: "1 HP", gas: "R404A", tempMin: -22, tempMax: -10, control: "Digital", exterior: "Acero inoxidable", interior: "Acero inoxidable", aislacion: "Poliuretano inyectado" },
-  },
-  {
-    slug: "frio-directo-12", category: "conservadoras-frio-directo", ejemplo: true,
-    name: "Conservadora de frío directo 12 potes", line: "Frío directo",
-    short: "El mismo diseño exterior que la de glicol, a un precio más accesible.",
+    // Por fuera es igual a la de glicol: usa sus fotos y sus medidas hasta que Lucas confirme.
+    slug: "frio-directo", category: "conservadoras-frio-directo", ejemplo: true,
+    name: "Conservadora de frío directo", line: "Frío directo",
+    short: "Por fuera es igual a la de glicol y es más económica.",
+    image: glicolEstudio,
     benefits: ["Misma construcción que la línea de glicol", "Más económica", "Motor incorporado"],
     customizable: glicolBase.customizable, warranty: "12 meses", delivery: "15 días",
-    specs: { potes: 12, capacidadPote: 10, capacidadTotal: 120, frentes: "1 frente", tapa: "Rebatible", alto: 95, ancho: 160, profundidad: 80, peso: 130, tension: "220 V monofásica", potencia: "1/2 HP", gas: "R404A", control: "Digital", exterior: "Acero inoxidable", interior: "Acero inoxidable", aislacion: "Poliuretano inyectado" },
+    models: dobleFila,
   },
   {
-    slug: "frio-directo-8", category: "conservadoras-frio-directo", ejemplo: true,
-    name: "Conservadora de frío directo 8 potes", line: "Frío directo",
-    short: "Para empezar o sumar capacidad con una inversión menor.",
-    benefits: ["Misma construcción que la línea de glicol", "Más económica", "Motor incorporado"],
-    customizable: glicolBase.customizable, warranty: "12 meses", delivery: "15 días",
-    specs: { potes: 8, capacidadPote: 10, capacidadTotal: 80, frentes: "1 frente", tapa: "Rebatible", alto: 95, ancho: 115, profundidad: 80, peso: 105, tension: "220 V monofásica", potencia: "1/3 HP", gas: "R404A", control: "Digital", exterior: "Acero inoxidable", interior: "Acero inoxidable", aislacion: "Poliuretano inyectado" },
+    // Destacada en el inicio en lugar de frío directo, que repetía la foto de la doble fila.
+    slug: "exhibidora-helado", category: "exhibidoras", ejemplo: true, featured: true,
+    name: "Exhibidora de helado", line: "Exhibidora",
+    short: "Vidrio recto e iluminación LED para mostrar los sabores en el mostrador.",
+    image: exhibidora, imageFit: "cover",
+    gallery: [
+      { src: exhibidoraLogo, alt: "Detalle del vidrio y el logo Gentile", fit: "cover" },
+      { src: exhibidoraChungo, alt: "Exhibidora con helado en la heladería Chungo", fit: "cover" },
+    ],
+    benefits: ["Iluminación LED interior", "Vidrio recto en el frente y los costados"],
+    warranty: "12 meses", delivery: "Consultar",
+  },
+  // Próximamente: llegaron fotos, faltan modelos y medidas.
+  {
+    slug: "abatidor", category: "proximamente",
+    name: "Abatidor de temperatura", line: "Abatidores",
+    short: "Para bajar rápido la temperatura del helado recién hecho. Consultanos por modelos y medidas.",
+    image: abatidor, imageFit: "cover",
+    gallery: [
+      { src: abatidorBandejas, alt: "Abatidor abierto con las bandejas cargadas", fit: "cover" },
+      { src: abatidorVentiladores, alt: "Interior del abatidor con los ventiladores", fit: "cover" },
+    ],
+    warranty: "Consultar", delivery: "Próximamente",
   },
   {
-    slug: "exhibidora-curva-12", category: "exhibidoras", ejemplo: true,
-    name: "Exhibidora vidrio curvo 12 potes", line: "Exhibidora",
-    short: "Vidrio curvo y buena iluminación para mostrar los sabores.",
-    benefits: ["Vidrio curvo", "Iluminación interior", "Fabricación propia"],
-    customizable: "Medidas y ploteo con la marca de la heladería", warranty: "12 meses", delivery: "15 días",
-    specs: { potes: 12, frentes: "1 frente", alto: 125, ancho: 160, profundidad: 90, tension: "220 V monofásica", gas: "R404A", control: "Digital", exterior: "Acero inoxidable" },
+    slug: "freezer-vertical", category: "proximamente",
+    name: "Freezer vertical con puertas de vidrio", line: "Freezers verticales",
+    short: "Puertas de vidrio e iluminación interior para exhibir tortas y postres helados.",
+    image: freezerVertical, imageFit: "cover",
+    gallery: [{ src: freezerVerticalDetalle, alt: "Estantes del freezer vertical con tortas", fit: "cover" }],
+    warranty: "Consultar", delivery: "Próximamente",
   },
   // Línea FAM: datos del "Catalogo FAMe Gentile.pdf" (21/10/2026). Medidas exteriores en cm.
   {
@@ -276,3 +333,5 @@ export const specGroups = [
 export const getCategory = (slug) => categories.find((c) => c.slug === slug);
 export const getProduct = (slug) => products.find((p) => p.slug === slug);
 export const productsIn = (slug) => products.filter((p) => p.category === slug);
+// Cantidades de potes que ofrece un producto: la de su ficha o las de su tabla de modelos.
+export const potesOf = (p) => (p.specs?.potes ? [p.specs.potes] : (p.models?.rows ?? []).map((r) => r.potes).filter(Boolean));

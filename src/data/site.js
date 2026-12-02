@@ -1,4 +1,8 @@
 // Datos de la empresa, tomados del formulario que completó Lucas (02/10/2026).
+import proyectoChungo from "../assets/gentile/proyecto-chungo.webp";
+import proyectoMirage from "../assets/gentile/proyecto-mirage.webp";
+import proyectoDelTurista from "../assets/gentile/proyecto-del-turista.webp";
+import proyectoShelattino from "../assets/gentile/proyecto-shelattino.webp";
 
 export const site = {
   brand: "Gentile",
@@ -13,9 +17,33 @@ export const site = {
   whatsappLabel: "11 3032-1531",
 };
 
+// Formulario de contacto. El sitio no tiene servidor: las consultas se mandan a un servicio
+// de formularios que las reenvía por email. Pegá acá la dirección que te da el servicio, por
+// ejemplo https://formspree.io/f/XXXXXXXX (Formspree) o https://formsubmit.co/ajax/<email>
+// (FormSubmit). Mientras esté vacía, el formulario abre WhatsApp con la consulta escrita.
+export const formEndpoint = "";
+
+export const contactReasons = [
+  "Quiero comprar un equipo",
+  "Asesoramiento para armar una fábrica de helado",
+  "Service o garantía",
+  "Otra consulta",
+];
+
+// Mapa de la fábrica: se busca por la dirección, sin clave de API.
+const mapsQuery = encodeURIComponent(`${site.address}, Argentina`);
+export const mapEmbedUrl = `https://www.google.com/maps?q=${mapsQuery}&output=embed`;
+export const mapDirectionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${mapsQuery}`;
+
 export function whatsappUrl(message) {
   return `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(message)}`;
 }
+
+// Crédito del pie, igual que en los otros sitios de Fabrizio: abre su WhatsApp con un mensaje escrito.
+export const devCredit = {
+  name: "Fabrizio Turdó",
+  url: `https://wa.me/5491154922800?text=${encodeURIComponent("¡Hola, Fabrizio! Vi la web de Gentile y quiero una para mi negocio.")}`,
+};
 
 export const stats = [
   { value: "50", unit: "años", label: "fabricando equipos de frío para heladerías" },
@@ -29,20 +57,23 @@ export const clients = [
   "Latto", "Bears", "Jauja", "Al Pino", "Frahel", "Chungo",
 ];
 
-// Selección de los 15 beneficios que listó Lucas en B4.
+// Selección de los 15 beneficios que listó Lucas en B4, resumidos en cuatro que no se repiten.
 export const benefits = [
-  { title: "Temperatura estable en cada balde", text: "El glicol rodea cada pote y mantiene la misma temperatura en todo el balde, no solo en algunos puntos." },
-  { title: "Sin golpes térmicos", text: "La masa de glicol acumula frío y amortigua los cambios cuando abrís la tapa o el local se llena." },
-  { title: "Menos cristales de hielo", text: "Al no haber ablandamientos y recongelamientos, el helado conserva la textura y la cremosidad del día que lo hiciste." },
-  { title: "Autonomía ante cortes de luz", text: "El glicol sigue enfriando durante horas aunque se corte la electricidad." },
-  { title: "Todos los sabores iguales", text: "Cada balde recibe las mismas condiciones, del primero al último de la línea." },
-  { title: "El mismo helado toda la jornada", text: "Tu cliente recibe la misma consistencia en el primer servicio y en el último." },
+  { title: "Frío parejo en cada pote", text: "El glicol rodea cada pote, así que el primero y el último de la línea están a la misma temperatura." },
+  { title: "Aguanta las horas pico", text: "El glicol guarda frío y amortigua el cambio cuando el local se llena y la tapa no para de abrirse." },
+  { title: "Menos cristales de hielo", text: "Como el helado no se ablanda y se vuelve a congelar, conserva la textura y la cremosidad del día que lo hiciste." },
+  { title: "Si se corta la luz, sigue enfriando", text: "El glicol mantiene el frío durante horas aunque no haya electricidad." },
 ];
 
+// Locales con fotos en la carpeta Contenido. Falta que Lucas confirme el barrio, el año y
+// los equipos de cada uno. Bears, Helados Daniel y Rapa Nui (formulario) no tienen fotos:
+// Bears, Ramos Mejía, 2025, 3 conservadoras de glicol; Helados Daniel, Monte Grande, 2026,
+// 4 conservadoras de glicol; Rapa Nui, Palermo, 2025, 2 conservadoras de glicol.
 export const projects = [
-  { client: "Bears", place: "Ramos Mejía", year: 2025, equipment: "3 conservadoras de glicol" },
-  { client: "Helados Daniel", place: "Monte Grande", year: 2026, equipment: "4 conservadoras de glicol" },
-  { client: "Rapa Nui", place: "Palermo", year: 2025, equipment: "2 conservadoras de glicol" },
+  { client: "Chungo", image: proyectoChungo, equipment: "Conservadoras en línea, empotradas en el mostrador" },
+  { client: "Mirage", image: proyectoMirage, equipment: "Conservadora doble fila y potes empotrados en el mostrador" },
+  { client: "Del Turista", image: proyectoDelTurista, equipment: "Conservadoras empotradas en el mostrador" },
+  { client: "Shelattino", image: proyectoShelattino, equipment: "Un mostrador completo de conservadoras" },
 ];
 
 export const conditions = [
@@ -52,9 +83,12 @@ export const conditions = [
   { title: "Equipos a medida", text: "Cantidad de potes, medidas especiales y ploteo con la marca de tu heladería." },
 ];
 
+// Garantía, entrega y envíos ya están en las condiciones: acá van otras dudas.
 export const faqs = [
-  { q: "¿Cuánto tarda la entrega?", a: "El plazo habitual es de 15 días desde la confirmación del pedido." },
-  { q: "¿Qué garantía tienen los equipos?", a: "Un año. Los desperfectos de fabricación, motor o termostato los cubrimos siempre, aunque la garantía haya vencido." },
-  { q: "¿Hacen envíos al interior?", a: "Sí, a todo el país. El flete hasta el transporte que elijas está incluido, y también el flete dentro del AMBA." },
+  { q: "¿Las conservadoras necesitan instalación?", a: "No. Tienen el motor incorporado: las enchufás y funcionan. En el AMBA te las dejamos instaladas en el local." },
+  { q: "¿Qué diferencia hay entre glicol y frío directo?", a: "Por fuera son iguales. En la de glicol, cada pote está rodeado por un baño que guarda frío y mantiene la temperatura pareja aunque abras la tapa o se corte la luz. La de frío directo enfría por contacto y es más económica." },
+  { q: "¿Qué pasa si se corta la luz?", a: "En las conservadoras de glicol, el glicol sigue enfriando durante horas sin electricidad." },
+  { q: "¿Le pueden poner la marca de mi heladería?", a: "Sí, hacemos el ploteo con tu marca. También fabricamos con la cantidad de potes y las medidas que necesites." },
+  { q: "¿Puedo ver los equipos antes de comprar?", a: `Sí, podés venir a la fábrica, en ${site.address}. Atendemos de ${site.hours.charAt(0).toLowerCase() + site.hours.slice(1)}.` },
   { q: "¿Dónde veo las medidas de cada modelo?", a: "En la ficha de cada producto. Si necesitás el plano con medidas, pedilo por WhatsApp y te lo mandamos." },
 ];

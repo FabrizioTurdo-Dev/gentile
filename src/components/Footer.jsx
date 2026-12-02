@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { site } from "../data/site.js";
+import { site, devCredit, whatsappUrl, mapDirectionsUrl } from "../data/site.js";
 import { categories } from "../data/catalog.js";
 import { Wordmark } from "./Header.jsx";
 
@@ -22,9 +22,9 @@ export default function Footer() {
         <div>
           <h3 className="mb-3 text-sm font-bold uppercase tracking-widest text-paper">Contacto</h3>
           <ul className="space-y-2 text-sm">
-            <li>WhatsApp {site.whatsappLabel}</li>
-            <li className="break-all">{site.email}</li>
-            <li>{site.address}</li>
+            <li><a className="hover:text-paper" href={whatsappUrl("Hola, quiero hacer una consulta.")} target="_blank" rel="noreferrer">WhatsApp {site.whatsappLabel}</a></li>
+            <li><a className="break-all hover:text-paper" href={`mailto:${site.email}`}>{site.email}</a></li>
+            <li><a className="hover:text-paper" href={mapDirectionsUrl} target="_blank" rel="noopener noreferrer">{site.address}</a></li>
             <li>{site.hours}</li>
           </ul>
         </div>
@@ -38,9 +38,21 @@ export default function Footer() {
         </div>
       </div>
       <div className="border-t border-paper/10">
-        <p className="container-page py-5 text-xs">
-          {site.legalName} · CUIT {site.cuit} · Distribuidores oficiales FAM
-        </p>
+        <div className="container-page flex flex-col gap-2 py-5 text-xs sm:flex-row sm:items-center sm:justify-between">
+          <p>{site.legalName} · CUIT {site.cuit} · Distribuidores oficiales FAM</p>
+          <a
+            href={devCredit.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`Desarrollado por ${devCredit.name}, escribile por WhatsApp`}
+            className="group inline-flex min-h-11 items-center gap-1.5 self-start sm:self-auto"
+          >
+            Desarrollado por
+            <span className="font-semibold text-gold underline decoration-gold/0 underline-offset-4 transition group-hover:decoration-gold">
+              {devCredit.name}
+            </span>
+          </a>
+        </div>
       </div>
     </footer>
   );

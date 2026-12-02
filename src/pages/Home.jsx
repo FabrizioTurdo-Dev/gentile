@@ -1,11 +1,40 @@
-import { useState } from "react";
+import { useId, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, ShieldCheck, Truck, Ruler, Clock, MapPin, Mail, MessageCircle, ChevronDown, Factory } from "lucide-react";
-import { site, stats, clients, benefits, projects, conditions, faqs } from "../data/site.js";
+import { site, stats, clients, benefits, projects, conditions, faqs, mapEmbedUrl, mapDirectionsUrl, whatsappUrl } from "../data/site.js";
 import { categories, products } from "../data/catalog.js";
 import PhotoSlot from "../components/PhotoSlot.jsx";
 import ProductCard from "../components/ProductCard.jsx";
 import WhatsAppButton from "../components/WhatsAppButton.jsx";
+import ContactForm from "../components/ContactForm.jsx";
+import portadaVideo from "../assets/gentile/portada-conservadoras.mp4";
+import portadaPoster from "../assets/gentile/portada-poster.webp";
+import planta from "../assets/gentile/planta.webp";
+
+// Video vertical de una línea de conservadoras. Con movimiento reducido no arranca
+// solo: queda la primera imagen y los controles para reproducirlo.
+function HeroVideo() {
+  const reduce = typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+  return (
+    <figure className="relative mx-auto w-full max-w-sm overflow-hidden rounded-card border border-paper/15 lg:mr-0">
+      <video
+        className="aspect-[4/5] w-full object-cover"
+        src={portadaVideo}
+        poster={portadaPoster}
+        autoPlay={!reduce}
+        controls={reduce}
+        muted
+        loop
+        playsInline
+        preload="metadata"
+        aria-label="Video: una línea de conservadoras Gentile en una heladería"
+      />
+      <figcaption className="pointer-events-none absolute inset-x-3 bottom-3 w-fit rounded-card bg-ink/75 px-3 py-1.5 text-xs font-semibold text-paper">
+        Conservadoras Gentile en una heladería
+      </figcaption>
+    </figure>
+  );
+}
 
 function SectionHead({ eyebrow, title, text, light = false }) {
   return (
@@ -47,18 +76,66 @@ function GlicolDiagram() {
 
 function Faq({ q, a }) {
   const [open, setOpen] = useState(false);
+  const id = useId();
   return (
     <div className="border-b border-line">
-      <button className="flex w-full items-center justify-between gap-4 py-5 text-left text-lg font-semibold" aria-expanded={open} onClick={() => setOpen(!open)}>
+      <button type="button" className="flex w-full items-center justify-between gap-4 py-5 text-left text-lg font-semibold transition hover:text-brand" aria-expanded={open} aria-controls={id} onClick={() => setOpen(!open)}>
         {q}
         <ChevronDown className={`shrink-0 transition ${open ? "rotate-180" : ""}`} aria-hidden="true" />
       </button>
-      {open && <p className="pb-5 text-steel">{a}</p>}
+      <p id={id} hidden={!open} className="max-w-prose pb-5 text-steel">{a}</p>
     </div>
   );
 }
 
 const conditionIcons = [ShieldCheck, Clock, Truck, Ruler];
+
+// Tarjeta de una línea de productos. La principal va en oscuro con la foto grande; las
+// demás llevan una foto chica al costado, si la hay.
+function CategoryCard({ c }) {
+  const cta = (
+    <span className={`flex items-center gap-1 text-sm font-bold ${c.featured ? "text-paper" : "text-brand"}`}>
+      {c.comingSoon ? "Avisame cuando lleguen" : "Ver modelos"} <ArrowRight size={16} className="transition group-hover:translate-x-1" aria-hidden="true" />
+    </span>
+  );
+
+  if (c.featured) {
+    return (
+      <Link to={`/productos/${c.slug}`} className="group flex flex-col justify-between gap-6 rounded-card border border-ink bg-ink p-6 text-paper transition md:col-span-2 lg:col-span-1 lg:row-span-2">
+        <div className="space-y-2">
+          <p className="text-xs font-bold uppercase tracking-widest text-gold">{c.origin}</p>
+          <h3 className="text-3xl font-bold leading-tight">{c.name}</h3>
+          <p className="text-frost/80">{c.short}</p>
+        </div>
+        {c.image && (
+          <div className="flex aspect-[4/3] items-center justify-center rounded-card bg-paper p-6">
+            <img src={c.image} alt={`Una de nuestras ${c.name.toLowerCase()}`} loading="lazy" className="h-full w-full object-contain" />
+          </div>
+        )}
+        {cta}
+      </Link>
+    );
+  }
+
+  const cover = c.imageFit === "cover";
+  return (
+    <Link to={`/productos/${c.slug}`} className="group flex gap-5 rounded-card border border-line p-6 transition hover:border-brand">
+      <div className="flex flex-1 flex-col justify-between gap-5">
+        <div className="space-y-2">
+          <p className="text-xs font-bold uppercase tracking-widest text-brand">{c.origin}</p>
+          <h3 className="text-2xl font-bold leading-tight">{c.name}</h3>
+          <p className="text-steel">{c.short}</p>
+        </div>
+        {cta}
+      </div>
+      {c.image && (
+        <div className={`size-20 shrink-0 overflow-hidden rounded-card border border-line bg-frost sm:size-24 ${cover ? "" : "p-2"}`}>
+          <img src={c.image} alt="" loading="lazy" className={`h-full w-full ${cover ? "object-cover" : "object-contain mix-blend-multiply"}`} />
+        </div>
+      )}
+    </Link>
+  );
+}
 
 export default function Home() {
   const featured = products.filter((p) => p.featured);
@@ -73,16 +150,16 @@ export default function Home() {
               Tu helado, igual de cremoso en la primera bocha y en la última.
             </h1>
             <p className="max-w-xl text-lg text-frost/80">
-              Conservadoras de glicol para heladerías: cada pote rodeado de frío parejo, sin golpes térmicos y con autonomía ante cortes de luz.
+              Fabricamos conservadoras de glicol en Lomas del Mirador. El frío rodea cada pote, no se escapa cuando abrís la tapa y aguanta horas si se corta la luz.
             </p>
             <div className="flex flex-wrap gap-3">
-              <Link to="/productos/conservadoras-glicol" className="inline-flex items-center gap-2 rounded-card bg-paper px-5 py-3 font-semibold text-ink transition hover:bg-brand-soft">
+              <Link to="/productos/conservadoras-glicol" className="inline-flex items-center gap-2 rounded-card bg-paper px-5 py-3 font-semibold text-ink transition hover:bg-brand-soft active:translate-y-px">
                 Ver conservadoras <ArrowRight size={18} aria-hidden="true" />
               </Link>
               <WhatsAppButton message="Hola, quiero consultar por una conservadora de glicol." />
             </div>
           </div>
-          <PhotoSlot label="Foto: conservadora de glicol en una heladería" className="aspect-[4/3] border-paper/15" />
+          <HeroVideo />
         </div>
       </section>
 
@@ -112,16 +189,16 @@ export default function Home() {
 
       {/* Por qué glicol */}
       <section id="glicol" className="bg-frost py-20">
-        <div className="container-page grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:items-start">
-          <div className="space-y-8">
+        <div className="container-page space-y-12">
+          <div className="grid gap-10 lg:grid-cols-[1fr_1.1fr] lg:items-center">
             <SectionHead
               eyebrow="Por qué glicol"
-              title="Lo más importante para un heladero es su helado. Nosotros lo cuidamos."
+              title="Abrís la tapa cien veces por día. El helado no se tiene que enterar."
               text="Una exhibidora de basquetes enfría con aire: cada vez que abrís, el helado se ablanda y se vuelve a congelar. En una conservadora de glicol, el frío rodea cada pote y no se escapa."
             />
             <GlicolDiagram />
           </div>
-          <ul className="grid gap-4 sm:grid-cols-2">
+          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {benefits.map((b) => (
               <li key={b.title} className="rounded-card border border-line bg-paper p-5">
                 <h3 className="mb-1.5 text-xl font-bold">{b.title}</h3>
@@ -139,23 +216,7 @@ export default function Home() {
           <Link to="/productos" className="inline-flex items-center gap-1 font-bold text-brand">Ver todo el catálogo <ArrowRight size={18} aria-hidden="true" /></Link>
         </div>
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-          {categories.map((c) => (
-            <Link
-              key={c.slug}
-              to={`/productos/${c.slug}`}
-              className={`group flex flex-col justify-between gap-6 rounded-card border p-6 transition ${c.featured ? "border-ink bg-ink text-paper md:col-span-2 lg:col-span-1 lg:row-span-2" : "border-line hover:border-brand"}`}
-            >
-              <div className="space-y-2">
-                <p className={`text-xs font-bold uppercase tracking-widest ${c.featured ? "text-gold" : "text-brand"}`}>{c.origin}</p>
-                <h3 className="text-3xl font-bold leading-tight">{c.name}</h3>
-                <p className={c.featured ? "text-frost/80" : "text-steel"}>{c.short}</p>
-              </div>
-              {c.featured && <PhotoSlot label="Foto de la línea" className="aspect-[4/3] border-paper/15" />}
-              <span className={`flex items-center gap-1 text-sm font-bold ${c.featured ? "text-paper" : "text-brand"}`}>
-                {c.comingSoon ? "Avisame cuando lleguen" : "Ver modelos"} <ArrowRight size={16} className="transition group-hover:translate-x-1" aria-hidden="true" />
-              </span>
-            </Link>
-          ))}
+          {categories.map((c) => <CategoryCard key={c.slug} c={c} />)}
         </div>
         <div className="space-y-5 pt-6">
           <h3 className="text-2xl font-bold">Los más pedidos</h3>
@@ -165,17 +226,37 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Condiciones: justo después de los productos, que es cuando se decide la compra */}
+      <section className="border-y border-line bg-frost py-14">
+        <ul className="container-page grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+          {conditions.map((c, i) => {
+            const Icon = conditionIcons[i];
+            return (
+              <li key={c.title} className="space-y-2">
+                <Icon className="text-brand" aria-hidden="true" />
+                <h3 className="text-xl font-bold">{c.title}</h3>
+                <p className="text-sm text-steel">{c.text}</p>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+
       {/* Proyectos */}
       <section id="proyectos" className="bg-ink py-20 text-paper">
         <div className="container-page space-y-10">
           <SectionHead light eyebrow="Proyectos" title="Heladerías que ya trabajan con Gentile" text="Algunas de las instalaciones que hicimos en los últimos años." />
-          <div className="grid gap-5 md:grid-cols-3">
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {projects.map((p) => (
               <article key={p.client} className="overflow-hidden rounded-card border border-paper/15">
-                <PhotoSlot label={`Foto: ${p.client}`} className="aspect-[4/3] rounded-none border-0" />
+                {p.image ? (
+                  <img src={p.image} alt={`Heladería ${p.client}`} loading="lazy" className="aspect-[4/3] w-full object-cover" />
+                ) : (
+                  <PhotoSlot label={`Foto: ${p.client}`} className="aspect-[4/3] rounded-none border-0" />
+                )}
                 <div className="space-y-1 p-5">
                   <h3 className="text-2xl font-bold">{p.client}</h3>
-                  <p className="text-sm text-frost/70">{p.place} · {p.year}</p>
+                  {(p.place || p.year) && <p className="text-sm text-frost/70">{[p.place, p.year].filter(Boolean).join(" · ")}</p>}
                   <p className="text-frost/90">{p.equipment}</p>
                 </div>
               </article>
@@ -200,7 +281,10 @@ export default function Home() {
           </dl>
         </div>
         <div className="space-y-5">
-          <PhotoSlot label="Foto: la planta y el equipo" className="aspect-[4/3]" />
+          <figure className="space-y-2">
+            <img src={planta} alt="Tapas de conservadoras en fabricación" loading="lazy" className="aspect-[4/3] w-full rounded-card object-cover" />
+            <figcaption className="text-sm text-steel">Tapas de conservadoras en fabricación.</figcaption>
+          </figure>
           <div className="flex gap-4 rounded-card border border-brand bg-brand-soft p-6">
             <Factory className="mt-1 shrink-0 text-brand-dark" aria-hidden="true" />
             <div className="space-y-2">
@@ -212,40 +296,57 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Condiciones */}
-      <section className="border-y border-line bg-frost py-14">
-        <ul className="container-page grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-          {conditions.map((c, i) => {
-            const Icon = conditionIcons[i];
-            return (
-              <li key={c.title} className="space-y-2">
-                <Icon className="text-brand" aria-hidden="true" />
-                <h3 className="text-xl font-bold">{c.title}</h3>
-                <p className="text-sm text-steel">{c.text}</p>
-              </li>
-            );
-          })}
-        </ul>
+      {/* Preguntas frecuentes */}
+      <section id="preguntas" className="container-page grid gap-10 border-t border-line py-20 lg:grid-cols-[1fr_1.4fr]">
+        <SectionHead eyebrow="Preguntas frecuentes" title="Lo que nos preguntan siempre" />
+        <div className="border-t border-line">
+          {faqs.map((f) => <Faq key={f.q} {...f} />)}
+        </div>
       </section>
 
-      {/* Preguntas y contacto */}
-      <section id="contacto" className="container-page grid gap-14 py-20 lg:grid-cols-2">
-        <div id="preguntas" className="space-y-6">
-          <SectionHead eyebrow="Preguntas frecuentes" title="Lo que nos preguntan siempre" />
-          <div className="border-t border-line">
-            {faqs.map((f) => <Faq key={f.q} {...f} />)}
+      {/* Contacto: formulario a la izquierda, canales y mapa a la derecha */}
+      <section id="contacto" className="border-t border-line bg-frost py-20">
+        <div className="container-page grid gap-12 lg:grid-cols-[1.25fr_1fr]">
+          <div className="space-y-6">
+            <SectionHead
+              eyebrow="Contacto"
+              title="Contanos qué necesitás"
+              text={`Te respondemos de ${site.hours.charAt(0).toLowerCase() + site.hours.slice(1)}. Si es urgente, escribinos por WhatsApp.`}
+            />
+            <ContactForm />
           </div>
-        </div>
-        <div className="space-y-6">
-          <SectionHead eyebrow="Contacto" title="Escribinos y te respondemos en el momento" />
-          <ul className="space-y-4 text-lg">
-            <li className="flex gap-3"><MessageCircle className="mt-1 shrink-0 text-whatsapp" aria-hidden="true" />WhatsApp {site.whatsappLabel}</li>
-            <li className="flex gap-3"><Mail className="mt-1 shrink-0 text-brand" aria-hidden="true" /><span className="break-all">{site.email}</span></li>
-            <li className="flex gap-3"><MapPin className="mt-1 shrink-0 text-brand" aria-hidden="true" />{site.address}. Podés visitar la fábrica.</li>
-            <li className="flex gap-3"><Clock className="mt-1 shrink-0 text-brand" aria-hidden="true" />{site.hours}</li>
-          </ul>
-          <WhatsAppButton className="w-full sm:w-auto" />
-          <PhotoSlot label="Mapa de la fábrica" className="aspect-[16/9]" />
+          <div className="space-y-6 lg:pt-4">
+            <ul className="space-y-4 text-lg">
+              <li className="flex gap-3">
+                <MessageCircle className="mt-1 shrink-0 text-whatsapp" aria-hidden="true" />
+                <a href={whatsappUrl("Hola, quiero hacer una consulta.")} target="_blank" rel="noreferrer" className="underline decoration-line underline-offset-4 transition hover:text-brand hover:decoration-brand">WhatsApp {site.whatsappLabel}</a>
+              </li>
+              <li className="flex gap-3">
+                <Mail className="mt-1 shrink-0 text-brand" aria-hidden="true" />
+                <a href={`mailto:${site.email}`} className="break-all underline decoration-line underline-offset-4 transition hover:text-brand hover:decoration-brand">{site.email}</a>
+              </li>
+              <li className="flex gap-3">
+                <MapPin className="mt-1 shrink-0 text-brand" aria-hidden="true" />
+                <span>
+                  <a href={mapDirectionsUrl} target="_blank" rel="noopener noreferrer" className="underline decoration-line underline-offset-4 transition hover:text-brand hover:decoration-brand">{site.address}</a>. Podés visitar la fábrica.
+                </span>
+              </li>
+              <li className="flex gap-3"><Clock className="mt-1 shrink-0 text-brand" aria-hidden="true" />{site.hours}</li>
+            </ul>
+            <WhatsAppButton className="w-full sm:w-auto" />
+            <div className="space-y-2">
+              <iframe
+                title={`Mapa de la fábrica: ${site.address}`}
+                src={mapEmbedUrl}
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                className="aspect-[16/9] w-full rounded-card border border-line"
+              />
+              <a href={mapDirectionsUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-sm font-bold text-brand">
+                Cómo llegar <ArrowRight size={16} aria-hidden="true" />
+              </a>
+            </div>
+          </div>
         </div>
       </section>
     </>

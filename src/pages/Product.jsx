@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { ChevronRight, Check, ShieldCheck, Clock, Ruler, FileText, Info } from "lucide-react";
 import { getCategory, getProduct, productsIn, specGroups } from "../data/catalog.js";
@@ -5,6 +6,43 @@ import PhotoSlot from "../components/PhotoSlot.jsx";
 import ProductCard from "../components/ProductCard.jsx";
 import WhatsAppButton from "../components/WhatsAppButton.jsx";
 import NotFound from "./NotFound.jsx";
+
+// Foto principal y miniaturas. Las fotos de estudio se ven enteras y con margen;
+// las tomadas en el lugar ocupan todo el recuadro.
+function Gallery({ product }) {
+  const photos = [
+    { src: product.image, alt: product.name, fit: product.imageFit },
+    ...(product.gallery ?? []),
+  ];
+  const [current, setCurrent] = useState(0);
+  const photo = photos[current];
+  const studio = photo.fit !== "cover";
+  return (
+    <div className="space-y-3">
+      <div className={`flex aspect-[4/3] items-center justify-center overflow-hidden rounded-card border border-line bg-frost ${studio ? "p-10" : ""}`}>
+        <img src={photo.src} alt={photo.alt} className={`h-full w-full object-contain ${studio ? "mix-blend-multiply" : ""}`} />
+      </div>
+      {photos.length > 1 && (
+        // Todas las miniaturas en una fila: con 5 fotos, 5 columnas (antes la quinta quedaba sola abajo).
+        <ul className={`grid gap-2 sm:gap-3 ${photos.length >= 5 ? "grid-cols-5" : "grid-cols-4"}`}>
+          {photos.map((p, i) => (
+            <li key={p.src}>
+              <button
+                type="button"
+                onClick={() => setCurrent(i)}
+                aria-pressed={i === current}
+                aria-label={`Ver foto: ${p.alt}`}
+                className={`block aspect-square w-full overflow-hidden rounded-card border-2 bg-frost transition ${i === current ? "border-brand" : "border-transparent hover:border-line"}`}
+              >
+                <img src={p.src} alt="" loading="lazy" className={`h-full w-full ${p.fit === "cover" ? "object-cover" : "object-contain p-2 mix-blend-multiply"}`} />
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+}
 
 export default function Product() {
   const { cat, slug } = useParams();
@@ -31,9 +69,8 @@ export default function Product() {
 
       <section className="container-page grid gap-10 py-8 lg:grid-cols-[1.15fr_1fr]">
         {product.image ? (
-          <div className="flex aspect-[4/3] items-center justify-center overflow-hidden rounded-card border border-line bg-frost p-10">
-            <img src={product.image} alt={product.name} className="h-full w-full object-contain" />
-          </div>
+          // key: al pasar a otro producto vuelve a la primera foto
+          <Gallery key={product.slug} product={product} />
         ) : (
           <div className="space-y-3">
             <PhotoSlot label="Foto principal del producto" className="aspect-[4/3]" />
@@ -68,15 +105,16 @@ export default function Product() {
 
           <div className="flex flex-col gap-3 sm:flex-row">
             <WhatsAppButton message={`Hola, quiero consultar por la ${product.name}.`} className="flex-1">Consultar este modelo</WhatsAppButton>
-            <WhatsAppButton message={`Hola, ¿me pasan el plano con medidas de la ${product.name}?`} className="flex-1 !bg-paper !text-ink border border-line hover:!bg-frost">
-              Pedir plano con medidas
+            <WhatsAppButton message={`Hola, ¿me pasan el plano con medidas de la ${product.name}?`} className="flex-1 whitespace-nowrap !bg-paper !text-ink border border-line hover:!bg-frost">
+              Pedir el plano
             </WhatsAppButton>
           </div>
 
-          <dl className="grid grid-cols-1 gap-4 border-t border-line pt-6 sm:grid-cols-3">
-            <div className="flex gap-2"><ShieldCheck size={20} className="shrink-0 text-brand" aria-hidden="true" /><div><dt className="text-xs text-steel">Garantía</dt><dd className="font-semibold">{product.warranty}</dd></div></div>
-            <div className="flex gap-2"><Clock size={20} className="shrink-0 text-brand" aria-hidden="true" /><div><dt className="text-xs text-steel">Entrega</dt><dd className="font-semibold">{product.delivery}</dd></div></div>
-            <div className="flex gap-2"><Ruler size={20} className="shrink-0 text-brand" aria-hidden="true" /><div><dt className="text-xs text-steel">A medida</dt><dd className="font-semibold">{product.customizable ? "Sí" : "No"}</dd></div></div>
+          {/* Tres datos en una fila también en celular: el ícono va arriba para que entren */}
+          <dl className="grid grid-cols-3 gap-4 border-t border-line pt-6">
+            <div className="flex flex-col gap-1 sm:flex-row sm:gap-2"><ShieldCheck size={20} className="shrink-0 text-brand" aria-hidden="true" /><div><dt className="text-xs text-steel">Garantía</dt><dd className="font-semibold">{product.warranty}</dd></div></div>
+            <div className="flex flex-col gap-1 sm:flex-row sm:gap-2"><Clock size={20} className="shrink-0 text-brand" aria-hidden="true" /><div><dt className="text-xs text-steel">Entrega</dt><dd className="font-semibold">{product.delivery}</dd></div></div>
+            <div className="flex flex-col gap-1 sm:flex-row sm:gap-2"><Ruler size={20} className="shrink-0 text-brand" aria-hidden="true" /><div><dt className="text-xs text-steel">A medida</dt><dd className="font-semibold">{product.customizable ? "Sí" : "Consultar"}</dd></div></div>
           </dl>
           {product.customizable && <p className="text-sm text-steel">Personalizable: {product.customizable}.</p>}
         </div>
@@ -98,10 +136,10 @@ export default function Product() {
                 </tr>
               </thead>
               <tbody>
-                {product.models.rows.map((row) => (
-                  <tr key={row.modelo} className="border-t border-line">
+                {product.models.rows.map((row, r) => (
+                  <tr key={row.modelo ?? r} className="border-t border-line">
                     {product.models.columns.map(([key], i) => (
-                      <td key={key} className={`px-5 py-3 tabular-nums ${i === 0 ? "font-semibold" : ""}`}>{row[key] ?? "—"}</td>
+                      <td key={key} className={`px-5 py-3 tabular-nums ${i === 0 ? "font-semibold" : ""}`}>{typeof row[key] === "number" ? row[key].toLocaleString("es-AR") : (row[key] ?? "—")}</td>
                     ))}
                   </tr>
                 ))}
