@@ -10,6 +10,7 @@ import ContactForm from "../components/ContactForm.jsx";
 import portadaVideo from "../assets/gentile/portada-conservadoras.mp4";
 import portadaPoster from "../assets/gentile/portada-poster.webp";
 import planta from "../assets/gentile/planta.webp";
+import portadaFondo from "../assets/gentile/glicol-empotrada.webp";
 
 // Video vertical de una línea de conservadoras. Con movimiento reducido no arranca
 // solo: queda la primera imagen y los controles para reproducirlo.
@@ -107,9 +108,11 @@ function CategoryCard({ c }) {
           <h3 className="text-3xl font-bold leading-tight">{c.name}</h3>
           <p className="text-frost/80">{c.short}</p>
         </div>
+        {/* La foto va en absoluto: en Safari, una imagen con h-full dentro de una caja
+            con aspect-ratio agranda la caja y la página queda miles de px de ancho. */}
         {c.image && (
-          <div className="flex aspect-[4/3] items-center justify-center rounded-card bg-paper p-6">
-            <img src={c.image} alt={`Una de nuestras ${c.name.toLowerCase()}`} loading="lazy" className="h-full w-full object-contain" />
+          <div className="relative aspect-[4/3] overflow-hidden rounded-card bg-paper">
+            <img src={c.image} alt={`Una de nuestras ${c.name.toLowerCase()}`} loading="lazy" className="absolute inset-0 size-full object-contain p-6" />
           </div>
         )}
         {cta}
@@ -141,15 +144,18 @@ export default function Home() {
   const featured = products.filter((p) => p.featured);
   return (
     <>
-      {/* Portada */}
-      <section className="bg-ink text-paper">
+      {/* Portada: foto de las tapas de fondo (pedido de Lucas, 02/12/2026), oscurecida para
+          que el texto se lea. En celular la capa es pareja; en compu se aclara hacia el video. */}
+      <section className="relative isolate overflow-hidden bg-ink text-paper">
+        <img src={portadaFondo} alt="" aria-hidden="true" fetchPriority="high" className="absolute inset-0 -z-20 size-full object-cover" />
+        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-linear-to-b from-ink/70 via-ink/60 to-ink/90 lg:bg-linear-to-r lg:from-ink/90 lg:via-ink/75 lg:to-ink/55" />
         <div className="container-page grid items-center gap-10 py-16 lg:grid-cols-[1.1fr_1fr] lg:py-24">
           <div className="space-y-6">
             <p className="eyebrow !text-gold">Fabricantes hace {site.years} años · Lomas del Mirador</p>
             <h1 className="text-5xl font-bold leading-[1.02] lg:text-6xl">
               Tu helado, igual de cremoso en la primera bocha y en la última.
             </h1>
-            <p className="max-w-xl text-lg text-frost/80">
+            <p className="max-w-xl text-lg text-frost/90">
               Fabricamos conservadoras de glicol en Lomas del Mirador. El frío rodea cada pote, no se escapa cuando abrís la tapa y aguanta horas si se corta la luz.
             </p>
             <div className="flex flex-wrap gap-3">
