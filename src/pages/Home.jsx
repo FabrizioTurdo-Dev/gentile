@@ -7,6 +7,7 @@ import PhotoSlot from "../components/PhotoSlot.jsx";
 import ProductCard from "../components/ProductCard.jsx";
 import WhatsAppButton from "../components/WhatsAppButton.jsx";
 import ContactForm from "../components/ContactForm.jsx";
+import GlicolLamina from "../components/GlicolLamina.jsx";
 import portadaVideo from "../assets/gentile/portada-conservadoras.mp4";
 import portadaPoster from "../assets/gentile/portada-poster.webp";
 import planta from "../assets/gentile/planta.webp";
@@ -47,34 +48,6 @@ function SectionHead({ eyebrow, title, text, light = false }) {
   );
 }
 
-// Corte de una conservadora: el pote rodeado por el baño de glicol.
-function GlicolDiagram() {
-  return (
-    <figure className="rounded-card border border-line bg-paper p-6">
-      <svg viewBox="0 0 360 230" className="w-full" role="img" aria-labelledby="diag-title">
-        <title id="diag-title">Corte de una conservadora: cada pote queda rodeado por el baño de glicol</title>
-        <rect x="20" y="40" width="320" height="170" rx="6" fill="var(--color-frost)" stroke="var(--color-line)" strokeWidth="2" />
-        <rect x="34" y="70" width="292" height="126" rx="4" fill="var(--color-brand-soft)" />
-        {[0, 1, 2].map((i) => (
-          <g key={i}>
-            <rect x={56 + i * 92} y="56" width="64" height="118" rx="3" fill="var(--color-paper)" stroke="var(--color-ink)" strokeWidth="2" />
-            <rect x={60 + i * 92} y="70" width="56" height="100" rx="2" fill="#f3dcc4" />
-          </g>
-        ))}
-        {[80, 110, 140, 170].map((y) => (
-          <path key={y} d={`M40 ${y} q8 -6 16 0 M128 ${y} q6 -6 12 0 M220 ${y} q6 -6 12 0 M312 ${y} q6 -6 10 0`} fill="none" stroke="var(--color-brand)" strokeWidth="1.5" opacity=".55" />
-        ))}
-        <text x="180" y="28" textAnchor="middle" fontSize="12" fontWeight="700" fill="var(--color-ink)">Potes de helado</text>
-        <line x1="180" y1="33" x2="180" y2="54" stroke="var(--color-ink)" strokeWidth="1" />
-        <text x="180" y="224" textAnchor="middle" fontSize="12" fontWeight="700" fill="var(--color-brand-dark)">Baño de glicol que rodea cada pote</text>
-      </svg>
-      <figcaption className="mt-3 text-sm text-steel">
-        El glicol es un anticongelante que acumula frío. Rodea cada pote y amortigua los cambios de temperatura: es un baño María, pero al revés.
-      </figcaption>
-    </figure>
-  );
-}
-
 function Faq({ q, a }) {
   const [open, setOpen] = useState(false);
   const id = useId();
@@ -90,6 +63,20 @@ function Faq({ q, a }) {
 }
 
 const conditionIcons = [ShieldCheck, Clock, Truck, Ruler];
+
+// Todos los logos ocupan más o menos la misma superficie: los anchos van más bajos y los
+// compactos más altos, así ninguno parece más importante que otro. --logo achica en celular
+// y scale baja los de letra muy gruesa. Si un logo no entra, se achica sin deformarse.
+function ClientLogo({ c }) {
+  const height = Math.round(Math.min(44, Math.sqrt(4200 / (c.w / c.h))) * (c.scale ?? 1));
+  return (
+    <img
+      src={c.logo} alt={c.name} width={c.w} height={c.h} loading="lazy"
+      style={{ height: `calc(${height}px * var(--logo))` }}
+      className="w-auto max-w-full object-contain opacity-75"
+    />
+  );
+}
 
 // Tarjeta de una línea de productos. La principal va en oscuro con la foto grande; las
 // demás llevan una foto chica al costado, si la hay.
@@ -173,9 +160,12 @@ export default function Home() {
       <section className="border-b border-line bg-frost">
         <div className="container-page flex flex-col gap-4 py-8 lg:flex-row lg:items-center lg:gap-10">
           <p className="shrink-0 text-sm font-bold uppercase tracking-widest text-steel">Confían en nosotros</p>
-          <ul className="flex flex-wrap gap-x-7 gap-y-2">
+          {/* En compu van de a 5 por fila (5 × 18% + 4 × 2,5% = 100%) y la última fila se centra. */}
+          <ul className="flex flex-wrap items-center gap-x-8 gap-y-5 [--logo:0.85] sm:gap-x-10 sm:[--logo:1] lg:flex-1 lg:justify-center lg:gap-x-[2.5%] lg:gap-y-6">
             {clients.map((c) => (
-              <li key={c} className="font-display text-xl font-bold text-ink/70">{c}</li>
+              <li key={c.name} className="font-display text-xl font-bold text-ink/70 lg:flex lg:w-[18%] lg:justify-center lg:text-2xl">
+                {c.logo ? <ClientLogo c={c} /> : c.name}
+              </li>
             ))}
           </ul>
         </div>
@@ -202,7 +192,7 @@ export default function Home() {
               title="Abrís la tapa cien veces por día. El helado no se tiene que enterar."
               text="Una exhibidora de basquetes enfría con aire: cada vez que abrís, el helado se ablanda y se vuelve a congelar. En una conservadora de glicol, el frío rodea cada pote y no se escapa."
             />
-            <GlicolDiagram />
+            <GlicolLamina />
           </div>
           <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {benefits.map((b) => (

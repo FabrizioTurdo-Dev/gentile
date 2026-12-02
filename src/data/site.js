@@ -3,6 +3,15 @@ import proyectoChungo from "../assets/gentile/proyecto-chungo.webp";
 import proyectoMirage from "../assets/gentile/proyecto-mirage.webp";
 import proyectoDelTurista from "../assets/gentile/proyecto-del-turista.webp";
 import proyectoShelattino from "../assets/gentile/proyecto-shelattino.webp";
+import logoFreddo from "../assets/clientes/freddo.webp";
+import logoPersicco from "../assets/clientes/persicco.webp";
+import logoDaniel from "../assets/clientes/helados-daniel.webp";
+import logoRapanui from "../assets/clientes/rapanui.webp";
+import logoDelTurista from "../assets/clientes/del-turista.webp";
+import logoLaVeneciana from "../assets/clientes/la-veneciana.webp";
+import logoBears from "../assets/clientes/bears.webp";
+import logoJauja from "../assets/clientes/jauja.webp";
+import logoChungo from "../assets/clientes/chungo.webp";
 
 export const site = {
   brand: "Gentile",
@@ -58,9 +67,25 @@ export const stats = [
   { value: "3", unit: "continentes", label: "exportamos a Sudamérica, México, Estados Unidos, España, Italia y Qatar" },
 ];
 
+// Logos bajados de la web de cada marca el 02/12/2026 y pasados a un solo color (el de
+// la tinta del sitio), para que la franja se vea pareja. w y h son las medidas del archivo.
 export const clients = [
-  "Freddo", "Persicco", "Helados Daniel", "Rapa Nui", "Del Turista", "La Veneciana",
-  "Latto", "Bears", "Jauja", "Al Pino", "Frahel", "Chungo",
+  { name: "Freddo", logo: logoFreddo, w: 547, h: 122 },
+  { name: "Persicco", logo: logoPersicco, w: 205, h: 42 },
+  { name: "Helados Daniel", logo: logoDaniel, w: 207, h: 97 },
+  { name: "Rapa Nui", logo: logoRapanui, w: 482, h: 160 },
+  { name: "Del Turista", logo: logoDelTurista, w: 1094, h: 120, scale: 0.85 },
+  { name: "La Veneciana", logo: logoLaVeneciana, w: 328, h: 159 },
+  { name: "Bears", logo: logoBears, w: 465, h: 66 },
+  { name: "Jauja", logo: logoJauja, w: 412, h: 160 },
+  { name: "Chungo", logo: logoChungo, w: 150, h: 26, scale: 0.9 },
+  // Clientes que nombró Lucas pero que no tienen logo: no tienen web y no los encontramos
+  // en internet. Quedan acá por si los quiere mostrar. Sin logo, el inicio pone el nombre
+  // escrito, como antes: alcanza con sacarles el comentario. Si llega el logo, se agrega
+  // igual que los de arriba.
+  // { name: "Latto" },
+  // { name: "Al Pino" },
+  // { name: "Frahel" },
 ];
 
 // Selección de los 15 beneficios que listó Lucas en B4, resumidos en cuatro que no se repiten.

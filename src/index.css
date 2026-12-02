@@ -16,6 +16,18 @@
   --color-gold: #c89a5b;       /* soft gold: acentos sobre oscuro */
   --color-whatsapp: #1f9d55;
 
+  /* Lámina de la conservadora por dentro: frío, acero y sabores. Fuera del kit, solo para ese dibujo. */
+  --color-cold: #8fc3d3;
+  --color-cold-soft: #d3ebf1;
+  --color-inox: #d9d4cd;
+  --color-inox-dark: #8e877e;
+  --color-helado-ddl: #d9a066;
+  --color-helado-frutilla: #e79a9a;
+  --color-helado-choco: #7a4a33;
+
+  --animate-fluir: fluir 2.8s linear infinite;
+  @keyframes fluir { to { stroke-dashoffset: -32; } }
+
   --font-display: "Bodoni Moda", "Didot", Georgia, serif;
   --font-sans: "Montserrat", "Segoe UI", system-ui, sans-serif;
 
