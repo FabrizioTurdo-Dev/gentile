@@ -8,6 +8,8 @@ import Catalog from "./pages/Catalog.jsx";
 import Category from "./pages/Category.jsx";
 import Product from "./pages/Product.jsx";
 import NotFound from "./pages/NotFound.jsx";
+import Revisar from "./pages/Revisar.jsx";
+import { preview } from "./data/site.js";
 
 export default function App() {
   return (
@@ -17,7 +19,7 @@ export default function App() {
       <a href="#contenido" className="sr-only rounded-card bg-ink px-4 py-2 font-semibold text-paper focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50">
         Saltar al contenido
       </a>
-      <PreviewBanner />
+      {preview && <PreviewBanner />}
       <Header />
       <main id="contenido" tabIndex={-1} className="outline-none">
         <Routes>
@@ -25,6 +27,7 @@ export default function App() {
           <Route path="/productos" element={<Catalog />} />
           <Route path="/productos/:cat" element={<Category />} />
           <Route path="/productos/:cat/:slug" element={<Product />} />
+          {preview && <Route path="/revisar" element={<Revisar />} />}
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>

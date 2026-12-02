@@ -27,6 +27,7 @@ import freezerVerticalDetalle from "../assets/gentile/freezer-vertical-detalle.w
 // - Las medidas de las conservadoras salen de la tabla que mandó Lucas
 //   (Contenido/b5d247f1-6988-4df5-ab73-b50d4a24fe91.jpg). Faltan los demás datos técnicos.
 // - Frío directo y exhibidora siguen DE EJEMPLO (ejemplo: true) hasta que Lucas los confirme.
+// - revisar: qué le falta a la ficha. Se muestra solo en la vista previa, en /revisar y en la ficha.
 // - imageFit: "cover" marca fotos tomadas en el lugar. Sin ese campo, la foto es de
 //   estudio y se muestra entera, con margen.
 
@@ -124,6 +125,7 @@ const enLinea = {
 export const products = [
   {
     slug: "glicol-doble-fila", category: "conservadoras-glicol", featured: true,
+    revisar: "Las medidas son las de tu tabla. Falta la ficha técnica: volumen de glicol, autonomía ante un corte de luz, temperatura de trabajo, potencia y gas refrigerante.",
     name: "Conservadora de glicol doble fila", line: "Doble fila",
     short: "Los potes en dos filas: de 6 a 16 potes en un equipo de 72,5 cm de ancho.",
     image: glicolEstudio,
@@ -138,6 +140,7 @@ export const products = [
   },
   {
     slug: "glicol-en-linea", category: "conservadoras-glicol", featured: true,
+    revisar: "La única foto que tenemos es en blanco y negro: si tenés una a color, mandala. También falta la ficha técnica, igual que en la doble fila.",
     name: "Conservadora de glicol en línea", line: "En línea",
     short: "Los potes en una sola fila: 6 u 8 potes en un equipo de 45 cm de ancho.",
     image: glicolEnLinea, imageFit: "cover",
@@ -147,6 +150,7 @@ export const products = [
   {
     // Por fuera es igual a la de glicol: usa sus fotos y sus medidas hasta que Lucas confirme.
     slug: "frio-directo", category: "conservadoras-frio-directo", ejemplo: true,
+    revisar: "Por ahora usa la foto y las medidas de la doble fila. Confirmá si las medidas son las mismas y, si tenés, mandá fotos propias y la ficha técnica.",
     name: "Conservadora de frío directo", line: "Frío directo",
     short: "Por fuera es igual a la de glicol y es más económica.",
     image: glicolEstudio,
@@ -157,6 +161,7 @@ export const products = [
   {
     // Destacada en el inicio en lugar de frío directo, que repetía la foto de la doble fila.
     slug: "exhibidora-helado", category: "exhibidoras", ejemplo: true, featured: true,
+    revisar: "Los datos son de ejemplo. Confirmá si es de fabricación propia, las medidas, la cantidad de bandejas, la garantía y el plazo de entrega.",
     name: "Exhibidora de helado", line: "Exhibidora",
     short: "Vidrio recto e iluminación LED para mostrar los sabores en el mostrador.",
     image: exhibidora, imageFit: "cover",
@@ -170,6 +175,7 @@ export const products = [
   // Próximamente: llegaron fotos, faltan modelos y medidas.
   {
     slug: "abatidor", category: "proximamente",
+    revisar: "Faltan los modelos, las medidas y para cuándo va a estar disponible.",
     name: "Abatidor de temperatura", line: "Abatidores",
     short: "Para bajar rápido la temperatura del helado recién hecho. Consultanos por modelos y medidas.",
     image: abatidor, imageFit: "cover",
@@ -181,6 +187,7 @@ export const products = [
   },
   {
     slug: "freezer-vertical", category: "proximamente",
+    revisar: "Faltan los modelos, las medidas y para cuándo va a estar disponible.",
     name: "Freezer vertical con puertas de vidrio", line: "Freezers verticales",
     short: "Puertas de vidrio e iluminación interior para exhibir tortas y postres helados.",
     image: freezerVertical, imageFit: "cover",
@@ -335,3 +342,6 @@ export const getProduct = (slug) => products.find((p) => p.slug === slug);
 export const productsIn = (slug) => products.filter((p) => p.category === slug);
 // Cantidades de potes que ofrece un producto: la de su ficha o las de su tabla de modelos.
 export const potesOf = (p) => (p.specs?.potes ? [p.specs.potes] : (p.models?.rows ?? []).map((r) => r.potes).filter(Boolean));
+
+// Fichas con datos de ejemplo o incompletos (campo `revisar`): se listan en /revisar durante la vista previa.
+export const pendingProducts = products.filter((p) => p.revisar);

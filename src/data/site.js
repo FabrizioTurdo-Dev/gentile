@@ -40,10 +40,16 @@ export function whatsappUrl(message) {
 }
 
 // Crédito del pie, igual que en los otros sitios de Fabrizio: abre su WhatsApp con un mensaje escrito.
+const devPhone = "5491154922800";
+export const devWhatsappUrl = (message) => `https://wa.me/${devPhone}?text=${encodeURIComponent(message)}`;
 export const devCredit = {
   name: "Fabrizio Turdó",
-  url: `https://wa.me/5491154922800?text=${encodeURIComponent("¡Hola, Fabrizio! Vi la web de Gentile y quiero una para mi negocio.")}`,
+  url: devWhatsappUrl("¡Hola, Fabrizio! Vi la web de Gentile y quiero una para mi negocio."),
 };
+
+// Vista previa para que Lucas revise el sitio. Con true se ven el aviso de arriba, la página
+// /revisar y la nota "Para revisar" en cada ficha incompleta. Al lanzar el sitio, poner false.
+export const preview = true;
 
 export const stats = [
   { value: "50", unit: "años", label: "fabricando equipos de frío para heladerías" },

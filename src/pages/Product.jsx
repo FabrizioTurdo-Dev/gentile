@@ -5,6 +5,7 @@ import { getCategory, getProduct, productsIn, specGroups } from "../data/catalog
 import PhotoSlot from "../components/PhotoSlot.jsx";
 import ProductCard from "../components/ProductCard.jsx";
 import WhatsAppButton from "../components/WhatsAppButton.jsx";
+import { preview, devWhatsappUrl } from "../data/site.js";
 import NotFound from "./NotFound.jsx";
 
 // Foto principal y miniaturas. Las fotos de estudio se ven enteras y con margen;
@@ -83,7 +84,21 @@ export default function Product() {
         )}
 
         <div className="space-y-6">
-          {product.ejemplo && (
+          {preview && product.revisar ? (
+            // Solo en la vista previa: qué le falta a esta ficha, para que Lucas lo complete.
+            <div className="flex gap-2 rounded-card border border-gold/60 bg-brand-soft p-3 text-sm">
+              <Info size={18} className="mt-0.5 shrink-0 text-brand-dark" aria-hidden="true" />
+              <div className="space-y-1.5">
+                <p><strong className="font-semibold">Para revisar:</strong> {product.revisar}</p>
+                <p className="flex flex-wrap gap-x-4 gap-y-1 font-semibold">
+                  <a href={devWhatsappUrl(`Hola Fabrizio, sobre la ficha "${product.name}": `)} target="_blank" rel="noopener noreferrer" className="text-brand underline underline-offset-4 hover:text-brand-dark">
+                    Mandar corrección
+                  </a>
+                  <Link to="/revisar" className="text-brand underline underline-offset-4 hover:text-brand-dark">Ver todas las fichas para revisar</Link>
+                </p>
+              </div>
+            </div>
+          ) : product.ejemplo && (
             <p className="flex gap-2 rounded-card border border-line bg-frost p-3 text-sm text-steel">
               <Info size={18} className="shrink-0 text-brand" aria-hidden="true" />
               Ficha de ejemplo. Los datos reales salen de la planilla técnica de cada modelo.
