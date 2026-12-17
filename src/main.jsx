@@ -6,7 +6,7 @@ import "./index.css";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
-    {/* En GitHub Pages el sitio vive en /gentile/; en el dominio final, en la raíz. */}
+    {/* El sitio vive en la raíz del dominio propio. */}
     <BrowserRouter basename={import.meta.env.BASE_URL.replace(/\/$/, "")}>
       <App />
     </BrowserRouter>

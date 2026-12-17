@@ -25,7 +25,8 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      - run: npm run build -- --base=/${{ github.event.repository.name }}/
+      # El sitio vive en la raíz del dominio propio, por eso la base es "/".
+      - run: npm run build
       # Pages no conoce las rutas de React Router: 404.html sirve la app en cualquier URL.
       - run: cp dist/index.html dist/404.html
       - uses: actions/upload-pages-artifact@v4
